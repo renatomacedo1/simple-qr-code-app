@@ -1,6 +1,7 @@
 # Venv
 qr/
 venv/
+.build-venv/
 
 # PyInstaller
 build/

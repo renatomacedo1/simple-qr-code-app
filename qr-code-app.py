@@ -68,7 +68,11 @@ class QRCodeApp:
             border=4,
         )
         qr.add_data(data)
-        qr.make(fit=True)
+        try:
+            qr.make(fit=True)
+        except qrcode.exceptions.DataOverflowError:
+            messagebox.showerror("Error", "Text is too long to fit in a QR Code!")
+            return
         img = qr.make_image(fill="black", back_color="white")
 
         self.qr_image = img  # Armazena a imagem gerada
